@@ -24,11 +24,11 @@ test('only unanswered invited responses trigger a reminder; declined and empty s
  assert.equal(hasPendingRsvps({...view,events:[]}),false);
 });
 
-test('farewell brunch shows its Austin time while the location is pending',()=>{
+test('farewell brunch shows its Austin time and published Radio Coffee location',()=>{
  const event={...record,slug:'farewell-brunch',name:'Farewell Brunch',starts_at:'2027-04-05T14:30:00Z',ends_at:'2027-04-05T16:30:00Z',venue_name:null,address_line_1:null,city:null,region:null,postal_code:null,attire:null};
  const result=buildSchedule(view,[event],publishedDetails)[0];
  assert.equal(result.eyebrow,'Monday, April 5');assert.equal(result.time,'9:30 AM–11:30 AM');
- assert.equal(result.location,'Location to be announced');assert.equal(result.attire,'');
+ assert.equal(result.location,'Radio Coffee South');assert.equal(result.address,'4204 Menchaca Road');assert.equal(result.addressCityState,'Austin, TX 78704');assert.equal(result.attire,'');
  assert.equal(result.startDateTime,'20270405T093000');assert.equal(result.endDateTime,'20270405T113000');
  const publishedBrunch=publishedDetails.find(details=>details.id==='farewell-brunch');
  assert.equal(result.startDateTime,publishedBrunch?.startDateTime);
